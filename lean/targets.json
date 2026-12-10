@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-235842-4A5C-YinFinitePolygammaMajorizationConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Given the orders and parameters below, define the ratio on $x>0$ by\n$$\nQ_{a;b,p,k}(x)=\\frac{\\prod_{i=1}^n\\psi_{p,k}^{(a_i)}(x)}\n{\\prod_{i=1}^n\\psi_{p,k}^{(b_i)}(x)}.\n$$\nSuppose $a\\prec b$. Is $Q_{a;b,p,k}$ decreasing on $(0,\\infty)$ with image exactly\n$$\n\\left(\n\\frac{\\prod_{i=1}^n(a_i-1)!}{\\prod_{i=1}^n(b_i-1)!},\n\\frac{\\prod_{i=1}^n a_i!}{\\prod_{i=1}^n b_i!}\n\\right)?\n$$\nThe Lean target uses the weak reading of decreasing, $Q(x)\\ge Q(y)$ whenever $0<x\\le y$.",
+          "title": "Yin’s Conjecture 4.1 on finite polygamma ratios under majorization",
+          "value": "The conjecture tests whether strict majorization of positive derivative orders determines both monotonicity and the exact range of a product ratio for finite polygamma functions."
+        },
+        "zh": {
+          "statement": "给定下列阶数和参数，在 $x>0$ 上定义比值\n$$\nQ_{a;b,p,k}(x)=\\frac{\\prod_{i=1}^n\\psi_{p,k}^{(a_i)}(x)}\n{\\prod_{i=1}^n\\psi_{p,k}^{(b_i)}(x)}.\n$$\n设 $a\\prec b$。问 $Q_{a;b,p,k}$ 在 $(0,\\infty)$ 上是否递减，且像集恰为\n$$\n\\left(\n\\frac{\\prod_{i=1}^n(a_i-1)!}{\\prod_{i=1}^n(b_i-1)!},\n\\frac{\\prod_{i=1}^n a_i!}{\\prod_{i=1}^n b_i!}\n\\right)?\n$$\nLean 目标将递减理解为弱递减，即 $0<x\\le y$ 时有 $Q(x)\\ge Q(y)$。",
+          "title": "Li Yin 猜想 4.1：严格优超序下有限多伽马函数比值的单调性与值域",
+          "value": "该猜想考察正整数导数阶数的严格优超序关系，能否同时决定有限多伽马函数乘积之比的单调性和精确值域。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Li Yin"
+        ],
+        "locator": "Li Yin, Journal of Mathematical Inequalities 16(3), Conjecture 4.1, p. 920. Definitions on p. 916.",
+        "path": "README.md",
+        "prior_credit": "Li Yin posed the conjecture in the 2022 article. Trureturing supplied the formal counterexample.",
+        "revision": "c320947821730dd7ccac5203691c844093c7228b",
+        "sha256": "3c44ebdc967b6518025bab2656d420ada1317c1f961dc957bd87d77e9472cc39"
+      },
+      "state": "preparing",
+      "target_digest": "56d0803d761963fe8f9cfa4573c4f8720d36081640cb4b2cfebb6191b7208a27"
+    }
+  }
 }
