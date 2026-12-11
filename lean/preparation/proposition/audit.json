@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Truncation begins with the index zero, but the upper index is a positive integer. Length one has no strictly majorized pair and contributes a vacuous implication.",
+      "clause": "positive-parameters-and-orders",
+      "conclusion": "The two asserted properties apply uniformly to every choice of the positive parameters and tuples satisfying the stated majorization condition.",
+      "definitions": "The finite tuple is indexed by Fin n, which has the same n positions as the one-based tuple in the paper. Natural values encode the integer derivative orders.",
+      "dependencies": "The parameter domains use natural numbers, real numbers and finite indexing from Mathlib, with no additional theorem or arithmetic restriction.",
+      "hypotheses": "The positivity of the truncation index, scale, tuple length and each component of both tuples is explicitly required before strict majorization.",
+      "nonvacuity": "Positive truncation and scale of one and two distinct positive order tuples of length three in the fixed refutation witness the feasibility of the premises.",
+      "quantifiers": "The statement quantifies over every positive finite truncation index, positive real scale, positive tuple length and both tuples of positive integer orders.",
+      "scope_and_credit": "The universal domains belong to Li Yin, Conjecture 4.1 on page 920 of the 2022 article, with finite truncation understood through equation 1.5 on page 916.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes both index zero and index p. The claim only uses the derivatives on the open positive half-line, where the finite functions are smooth.",
+      "clause": "finite-digamma-and-positive-order-derivatives",
+      "conclusion": "The definition gives exactly the finite digamma and its derivatives appearing in the product quotient. Differentiation yields the sign given by the source integral representation.",
+      "definitions": "Equation 1.5 is the logarithm of the scale times the index divided by the scale, minus the reciprocal sum from zero through the index. The next local definition uses the iterated derivative.",
+      "dependencies": "The target uses Real.log, finite sums over Finset.range and Mathlib iteratedDeriv. The corresponding definition and nonvanishing facts appear in the fixed upstream file.",
+      "hypotheses": "Under the positive truncation, scale and argument conditions, every reciprocal denominator is positive. A positive derivative order makes the logarithmic constant irrelevant to the derivative.",
+      "nonvacuity": "Every positive-order derivative on the positive domain is nonzero by the fixed upstream derivative and nonvanishing lemmas, so the product ratio has a genuine denominator.",
+      "quantifiers": "The finite digamma depends on every truncation index and scale. All positive real arguments and every positive integer derivative order used by the tuples are covered.",
+      "scope_and_credit": "The digamma and derivative are taken from Yin page 916, equation 1.5 and the preceding definition. Equation 1.6 prints opposite signs for its sum and integral. The derivative definition resolves that conflict.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The additional empty-prefix inequality in Lean is an equality of two zero sums. Total equality appears separately, and permutations of one tuple fail the distinct-list premise.",
+      "clause": "strict-majorization",
+      "conclusion": "The condition means that the denominator tuple strictly majorizes the numerator tuple, exactly the direction of the conjecture.",
+      "definitions": "Sorting natural entries after real coercion by the reverse comparison produces the descending list. Its first j entries are summed to form each prefix comparison.",
+      "dependencies": "The local merge sort and list sum definitions reproduce the fixed moreMixed, desc and prefixSum definitions after coercion from natural to real values.",
+      "hypotheses": "The premise requires every prefix sum of the numerator orders to be at most the corresponding sum for the denominator orders, equal total sums, and distinct sorted lists.",
+      "nonvacuity": "The upstream family uses constant numerator orders of two and denominator orders one, three and two, which the registered majorization lemma covers.",
+      "quantifiers": "Both order tuples are indexed by the same positive length. The comparison ranges over every proper prefix after descending rearrangement and requires an equal total.",
+      "scope_and_credit": "The definition on page 916 of Yin gives descending rearrangements, all proper-prefix comparisons, equal totals and distinct rearrangements. The conjecture uses its reverse notation for the numerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite product has one factor per tuple entry, including repeated orders. The conjecture restricts the argument to the positive half-line.",
+      "clause": "multifactor-quotient",
+      "conclusion": "The quotient has exactly the order and indexing of the product ratio printed in Conjecture 4.1 on page 920.",
+      "definitions": "The numerator multiplies the generalized polygamma evaluated at each order in a, and the denominator multiplies the corresponding values at each order in b.",
+      "dependencies": "The quotient uses only the local derivative function and finite products in Mathlib. Its expansion is the same as that of the upstream Q definition.",
+      "hypotheses": "The previously stated positivity and strict majorization conditions apply. The derivatives and their product denominator are nonzero at every positive argument.",
+      "nonvacuity": "The positive finite truncation and orders ensure each factor has a definite nonzero sign by differentiation of the finite digamma. The product ratio is well defined.",
+      "quantifiers": "For every admissible choice of the parameters and both tuples, the local quotient gives a real function of the positive argument.",
+      "scope_and_credit": "Li Yin introduced this multifactor quotient in Conjecture 4.1. Trureturing subsequently provided the formal refutation of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of comparison arguments is permitted and gives reflexivity. Neither zero nor infinity is included as an argument of the antitone condition.",
+      "clause": "decrease-on-positive-half-line",
+      "conclusion": "The weak decreasing reading is explicit in the bilingual statement and in the fixed upstream claim. The registered counterexample refutes weak decrease and therefore strict decrease as well.",
+      "definitions": "AntitoneOn expresses that the function value at the smaller argument is at least the function value at the larger argument on the given set.",
+      "dependencies": "The conclusion uses Mathlib AntitoneOn on Set.Ioi zero, with the finite polygamma quotient defined just above it.",
+      "hypotheses": "The antitone assertion is under precisely the positive parameter, positive order and strict majorization premises already imposed in the conjecture.",
+      "nonvacuity": "The fixed theorem result chooses truncation and scale one and a strictly majorized length-three pair, whose ratio is neither antitone nor monotone.",
+      "quantifiers": "The antitone condition universally compares two arguments in the open positive half-line, ordered from the smaller argument to the larger argument.",
+      "scope_and_credit": "The decreasing assertion is from Yin Conjecture 4.1 on page 920. The frozen manuscript explicitly adopts weak decrease, as does the registered Trureturing claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval is open at both boundaries, and the argument domain excludes zero. The target retains the entire range assertion without replacing it with endpoint limits.",
+      "clause": "exact-open-image",
+      "conclusion": "Set image equality with Set.Ioo retains both the requirement that every attained value lies strictly between the endpoints and that every interior value is attained.",
+      "definitions": "The lower endpoint is the ratio of products of factorials of the orders decreased by one. The upper endpoint is the ratio of products of factorials of the orders themselves.",
+      "dependencies": "The conclusion uses finite products of real-coerced Nat.factorial values and the Mathlib open interval and image constructors, exactly as the fixed upstream claim does.",
+      "hypotheses": "Both tuples have only positive natural orders, so natural predecessor and ordinary integer subtraction by one agree. All factorial denominators are positive.",
+      "nonvacuity": "The fixed upstream claim includes both ordered factorial endpoints for all admissible tuples. The known disproof of the monotonic conjunct suffices to settle their conjunction.",
+      "quantifiers": "For each admissible parameter and tuple choice, the complete image of the positive real half-line is asserted to equal the specified interval.",
+      "scope_and_credit": "The onto clause is an integral part of Yin Conjecture 4.1 on page 920. Its complete statement was retained in the target that Trureturing refuted.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "894e935baf1e0238222ea3bf1e26179f530cb7cd3b13f311e0631d2c9dba3625",
+  "repository": "lean4human/L4H-20261210-235842-4A5C-YinFinitePolygammaMajorizationConjecture",
+  "reviewer_operation": "site-review-wytC85bpgUklmNcs1OGsbwhydSr-pqyUU_xnM_BU6m0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The reviewer examined all seven pages of the fixed publisher PDF, including the finite-sum and derivative definitions and the strict-majorization definition on page 916, the earlier ordinary polygamma problems and two-factor theorem on page 917, the earlier four-factor result discussed on page 919, and the complete Conjecture 4.1 on page 920. The target preserves both conclusions, every parameter and positivity condition, every factor with the original orientation, and both factorial endpoints, including the exact onto requirement. The finite truncation makes the index a positive integer, and the derivative convention follows equation 1.5 and the preceding definition despite the inconsistent sign in equation 1.6. The explicit weak reading of decreasing is also the reading used in the fixed upstream statement and its disproof. The bilingual publication content and frozen README agree with these clauses. The fixed upstream theorem states the negation of the entire same claim and has a registered refuted resolution.",
+  "source_digest": "3c44ebdc967b6518025bab2656d420ada1317c1f961dc957bd87d77e9472cc39",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ and $n$ be positive integers, $k>0$ a real number, and $a=(a_1,\\ldots,a_n)$ and $b=(b_1,\\ldots,b_n)$ tuples of positive integers.",
+      "id": "positive-parameters-and-orders",
+      "lean_fragment": "∀ p : ℕ, 0 < p → ∀ k : ℝ, 0 < k → ∀ n : ℕ, 0 < n →\n    ∀ a b : Fin n → ℕ, (∀ i, 0 < a i) → (∀ i, 0 < b i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x>0$ and each positive integer $r$, use the derivative definition on p. 916 with equation (1.5).\n$$\n\\psi_{p,k}(x)=\\frac{\\log(pk)}{k}-\\sum_{j=0}^{p}\\frac{1}{jk+x},\n\\qquad\n\\psi_{p,k}^{(r)}(x)=\\frac{d^r}{dx^r}\\psi_{p,k}(x).\n$$\nThe sum and integral representations printed in equation (1.6) have opposite signs. Differentiating equation (1.5) gives the sign $(-1)^{r+1}$ for the finite sum.",
+      "id": "finite-digamma-and-positive-order-derivatives",
+      "lean_fragment": "let psi (p : ℕ) (k x : ℝ) : ℝ :=\n    (1 / k) * Real.log ((p : ℝ) * k) -\n      ∑ j ∈ Finset.range (p + 1), 1 / ((j : ℝ) * k + x)\n  let polygamma (p r : ℕ) (k x : ℝ) : ℝ :=\n    iteratedDeriv r (psi p k) x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a^\\downarrow$ and $b^\\downarrow$ for the descending rearrangements. The strict majorization relation $a\\prec b$ means $a^\\downarrow\\ne b^\\downarrow$, $\\sum_{i=1}^j a_i^\\downarrow\\le\\sum_{i=1}^j b_i^\\downarrow$ for every $1\\le j<n$, and $\\sum_{i=1}^n a_i=\\sum_{i=1}^n b_i$.",
+      "id": "strict-majorization",
+      "lean_fragment": "let sortDesc (v : Fin n → ℕ) : List ℝ :=\n        (List.ofFn (fun i : Fin n => (v i : ℝ))).mergeSort (fun u w => decide (w ≤ u))\n      let prefixSum (v : Fin n → ℕ) (j : ℕ) : ℝ := ((sortDesc v).take j).sum\n      let strictlyMajorized : Prop :=\n        ((∀ j < n, prefixSum a j ≤ prefixSum b j) ∧ prefixSum a n = prefixSum b n) ∧\n          sortDesc a ≠ sortDesc b\n      strictlyMajorized →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Given the orders and parameters below, define the ratio on $x>0$ by\n$$\nQ_{a;b,p,k}(x)=\\frac{\\prod_{i=1}^n\\psi_{p,k}^{(a_i)}(x)}\n{\\prod_{i=1}^n\\psi_{p,k}^{(b_i)}(x)}.\n$$",
+      "id": "multifactor-quotient",
+      "lean_fragment": "let q (x : ℝ) : ℝ := (∏ i, polygamma p (a i) k x) / (∏ i, polygamma p (b i) k x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target uses the weak reading of decreasing, $Q(x)\\ge Q(y)$ whenever $0<x\\le y$.",
+      "id": "decrease-on-positive-half-line",
+      "lean_fragment": "let q (x : ℝ) : ℝ := (∏ i, polygamma p (a i) k x) / (∏ i, polygamma p (b i) k x)\n        AntitoneOn q (Set.Ioi 0) ∧\n          q '' (Set.Ioi 0) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $a\\prec b$. Is $Q_{a;b,p,k}$ decreasing on $(0,\\infty)$ with image exactly\n$$\n\\left(\n\\frac{\\prod_{i=1}^n(a_i-1)!}{\\prod_{i=1}^n(b_i-1)!},\n\\frac{\\prod_{i=1}^n a_i!}{\\prod_{i=1}^n b_i!}\n\\right)?\n$$",
+      "id": "exact-open-image",
+      "lean_fragment": "q '' (Set.Ioi 0) =\n            Set.Ioo\n              ((∏ i, (Nat.factorial (a i - 1) : ℝ)) /\n                (∏ i, (Nat.factorial (b i - 1) : ℝ)))\n              ((∏ i, (Nat.factorial (a i) : ℝ)) /\n                (∏ i, (Nat.factorial (b i) : ℝ)))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c320947821730dd7ccac5203691c844093c7228b",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target encodes the finite digamma from its defining reciprocal sum, uses the ordinary iterated derivative, and formalizes strict majorization through descending prefix sums. It retains the weak decrease assertion and the equality of the complete image with the open factorial interval. A later fixed formal counterexample disproves their conjunction.",
+      "credit": "Li Yin posed Conjecture 4.1 on page 920 of Monotonic properties for ratio of the generalized polygamma functions, published in the Journal of Mathematical Inequalities in 2022. The definitions are on page 916. Trureturing supplied the subsequent formal disproof recorded in its Finite Polygamma Majorization Refutation.",
+      "motivation": "Yin extended earlier questions about ordinary polygamma ratios to a finite two-parameter family. The conjecture asks whether strict majorization of positive derivative orders controls both decrease on the positive real half-line and the exact range of the product quotient.",
+      "statement": "Given the orders and parameters below, define the ratio on $x>0$ by\n$$\nQ_{a;b,p,k}(x)=\\frac{\\prod_{i=1}^n\\psi_{p,k}^{(a_i)}(x)}\n{\\prod_{i=1}^n\\psi_{p,k}^{(b_i)}(x)}.\n$$\nSuppose $a\\prec b$. Is $Q_{a;b,p,k}$ decreasing on $(0,\\infty)$ with image exactly\n$$\n\\left(\n\\frac{\\prod_{i=1}^n(a_i-1)!}{\\prod_{i=1}^n(b_i-1)!},\n\\frac{\\prod_{i=1}^n a_i!}{\\prod_{i=1}^n b_i!}\n\\right)?\n$$\nThe Lean target uses the weak reading of decreasing, $Q(x)\\ge Q(y)$ whenever $0<x\\le y$.",
+      "title": "Yin’s Conjecture 4.1 on finite polygamma ratios under majorization"
+    },
+    "zh": {
+      "contribution": "冻结命题以有限倒数和定义广义 digamma 函数并取迭代导数，以降序前缀和及总和刻画严格优超序，同时保留弱递减性和完整像集等于指定阶乘开区间的要求。后续固定形式化反例否证了这一合取命题。",
+      "credit": "Li Yin 在二〇二二年发表于 Journal of Mathematical Inequalities 的广义多伽马函数比值单调性质论文第九百二十页提出猜想四点一，定义见第九百一十六页。Trureturing 后续在有限多伽马函数优超序猜想的否证中给出了形式化反例。",
+      "motivation": "Li Yin 将普通多伽马函数比值的研究扩展至带两个参数的有限截断情形，提出正整数导数阶数的严格优超序关系能否同时保证乘积比值在正实半轴上的递减性及精确值域。",
+      "statement": "给定下列阶数和参数，在 $x>0$ 上定义比值\n$$\nQ_{a;b,p,k}(x)=\\frac{\\prod_{i=1}^n\\psi_{p,k}^{(a_i)}(x)}\n{\\prod_{i=1}^n\\psi_{p,k}^{(b_i)}(x)}.\n$$\n设 $a\\prec b$。问 $Q_{a;b,p,k}$ 在 $(0,\\infty)$ 上是否递减，且像集恰为\n$$\n\\left(\n\\frac{\\prod_{i=1}^n(a_i-1)!}{\\prod_{i=1}^n(b_i-1)!},\n\\frac{\\prod_{i=1}^n a_i!}{\\prod_{i=1}^n b_i!}\n\\right)?\n$$\nLean 目标将递减理解为弱递减，即 $0<x\\le y$ 时有 $Q(x)\\ge Q(y)$。",
+      "title": "Li Yin 猜想 4.1：严格优超序下有限多伽马函数比值的单调性与值域"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-235842-4A5C-YinFinitePolygammaMajorizationConjecture",
+  "review_scope": {
+    "boundary_cases": "The finite sum includes the zero shift and the upper truncation index. An empty-prefix comparison holds identically. Equal sorted lists are excluded. The positive half-line and the image interval have open endpoints.",
+    "correspondence": {
+      "conclusion": "The product quotient is antitone on the positive real half-line and its entire image equals the open interval whose endpoints are the stated factorial product ratios in the source order.",
+      "correspondence": "The English original statement and assumptions are literal substrings of the frozen README. The equivalent Chinese fields are present in the saved publication content. Each clause is anchored to exact frozen README and Lean fragments.",
+      "definitions": "Page 916 gives the finite digamma reciprocal sum in equation 1.5, the preceding iterated derivative definition, and strict majorization by descending rearrangements. These match the local definitions in the target.",
+      "hypotheses": "Positive natural truncation and length, positive real scale, positive natural tuple entries, and strict majorization in the direction that the denominator orders majorize the numerator orders.",
+      "reviewer": "site-review-wytC85bpgUklmNcs1OGsbwhydSr-pqyUU_xnM_BU6m0",
+      "scope": "The whole of Conjecture 4.1 is represented. The explicit weak reading of decreasing is shared by the frozen manuscript and the upstream claim and is refuted by the fixed theorem. The original attribution belongs to Li Yin.",
+      "source_statement": "Li Yin, Journal of Mathematical Inequalities volume 16, number 3, 2022, printed page 920, Conjecture 4.1, in the seven-page publisher PDF with DOI 10.7153/jmi-2022-16-62."
+    },
+    "dependencies": "The frozen target uses Mathlib definitions of real logarithm, iterated derivatives, finite sums and products, list merge sort, factorials and set operations. The fixed Trureturing result and its definitions are consulted separately for the proof citation.",
+    "domains": "The sum uses the positive natural truncation index, the scale and argument are real and positive, and the derivative orders are positive naturals in equally long tuples.",
+    "nonvacuity": "The registered upstream witness uses truncation and scale one and length-three tuples with numerator orders two, two, two and denominator orders one, three, two. The upstream positivity and strict-majorization lemmas apply.",
+    "preparer": "site-publication-c320947821730dd7ccac5203691c844093c7228b",
+    "reviewer": "site-review-wytC85bpgUklmNcs1OGsbwhydSr-pqyUU_xnM_BU6m0",
+    "source_sha256": "3c44ebdc967b6518025bab2656d420ada1317c1f961dc957bd87d77e9472cc39",
+    "target_digest": "56d0803d761963fe8f9cfa4573c4f8720d36081640cb4b2cfebb6191b7208a27"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Li Yin"
+    ],
+    "locator": "Li Yin, Journal of Mathematical Inequalities 16(3), Conjecture 4.1, p. 920. Definitions on p. 916.",
+    "path": "README.md",
+    "prior_credit": "Li Yin posed the conjecture in the 2022 article. Trureturing supplied the formal counterexample.",
+    "revision": "c320947821730dd7ccac5203691c844093c7228b",
+    "sha256": "3c44ebdc967b6518025bab2656d420ada1317c1f961dc957bd87d77e9472cc39"
+  },
+  "source_digest": "3c44ebdc967b6518025bab2656d420ada1317c1f961dc957bd87d77e9472cc39",
+  "sources": {
+    "README.md": {
+      "sha256": "3c44ebdc967b6518025bab2656d420ada1317c1f961dc957bd87d77e9472cc39"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let psi (p : ℕ) (k x : ℝ) : ℝ :=\n    (1 / k) * Real.log ((p : ℝ) * k) -\n      ∑ j ∈ Finset.range (p + 1), 1 / ((j : ℝ) * k + x)\n  let polygamma (p r : ℕ) (k x : ℝ) : ℝ :=\n    iteratedDeriv r (psi p k) x\n  ∀ p : ℕ, 0 < p → ∀ k : ℝ, 0 < k → ∀ n : ℕ, 0 < n →\n    ∀ a b : Fin n → ℕ, (∀ i, 0 < a i) → (∀ i, 0 < b i) →\n      let sortDesc (v : Fin n → ℕ) : List ℝ :=\n        (List.ofFn (fun i : Fin n => (v i : ℝ))).mergeSort (fun u w => decide (w ≤ u))\n      let prefixSum (v : Fin n → ℕ) (j : ℕ) : ℝ := ((sortDesc v).take j).sum\n      let strictlyMajorized : Prop :=\n        ((∀ j < n, prefixSum a j ≤ prefixSum b j) ∧ prefixSum a n = prefixSum b n) ∧\n          sortDesc a ≠ sortDesc b\n      strictlyMajorized →\n        let q (x : ℝ) : ℝ := (∏ i, polygamma p (a i) k x) / (∏ i, polygamma p (b i) k x)\n        AntitoneOn q (Set.Ioi 0) ∧\n          q '' (Set.Ioi 0) =\n            Set.Ioo\n              ((∏ i, (Nat.factorial (a i - 1) : ℝ)) /\n                (∏ i, (Nat.factorial (b i - 1) : ℝ)))\n              ((∏ i, (Nat.factorial (a i) : ℝ)) /\n                (∏ i, (Nat.factorial (b i) : ℝ)))\n",
+    "state": "preparing",
+    "target_digest": "56d0803d761963fe8f9cfa4573c4f8720d36081640cb4b2cfebb6191b7208a27"
+  },
+  "target_id": "proposition"
+}

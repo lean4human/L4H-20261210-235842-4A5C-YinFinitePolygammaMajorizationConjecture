@@ -24,6 +24,30 @@
           "value": "该猜想考察正整数导数阶数的严格优超序关系，能否同时决定有限多伽马函数乘积之比的单调性和精确值域。"
         }
       },
+      "review": {
+        "boundary_cases": "The finite sum includes the zero shift and the upper truncation index. An empty-prefix comparison holds identically. Equal sorted lists are excluded. The positive half-line and the image interval have open endpoints.",
+        "correspondence": {
+          "conclusion": "The product quotient is antitone on the positive real half-line and its entire image equals the open interval whose endpoints are the stated factorial product ratios in the source order.",
+          "correspondence": "The English original statement and assumptions are literal substrings of the frozen README. The equivalent Chinese fields are present in the saved publication content. Each clause is anchored to exact frozen README and Lean fragments.",
+          "definitions": "Page 916 gives the finite digamma reciprocal sum in equation 1.5, the preceding iterated derivative definition, and strict majorization by descending rearrangements. These match the local definitions in the target.",
+          "hypotheses": "Positive natural truncation and length, positive real scale, positive natural tuple entries, and strict majorization in the direction that the denominator orders majorize the numerator orders.",
+          "reviewer": "site-review-wytC85bpgUklmNcs1OGsbwhydSr-pqyUU_xnM_BU6m0",
+          "scope": "The whole of Conjecture 4.1 is represented. The explicit weak reading of decreasing is shared by the frozen manuscript and the upstream claim and is refuted by the fixed theorem. The original attribution belongs to Li Yin.",
+          "source_statement": "Li Yin, Journal of Mathematical Inequalities volume 16, number 3, 2022, printed page 920, Conjecture 4.1, in the seven-page publisher PDF with DOI 10.7153/jmi-2022-16-62."
+        },
+        "dependencies": "The frozen target uses Mathlib definitions of real logarithm, iterated derivatives, finite sums and products, list merge sort, factorials and set operations. The fixed Trureturing result and its definitions are consulted separately for the proof citation.",
+        "domains": "The sum uses the positive natural truncation index, the scale and argument are real and positive, and the derivative orders are positive naturals in equally long tuples.",
+        "evidence": {
+          "audit_sha256": "75ab257b966c6dceb27216b9c13d8a294506ea74628da39f5d5b3836ee0cfc95",
+          "owner_pull_request": 1,
+          "proposal_sha256": "894e935baf1e0238222ea3bf1e26179f530cb7cd3b13f311e0631d2c9dba3625"
+        },
+        "nonvacuity": "The registered upstream witness uses truncation and scale one and length-three tuples with numerator orders two, two, two and denominator orders one, three, two. The upstream positivity and strict-majorization lemmas apply.",
+        "preparer": "site-publication-c320947821730dd7ccac5203691c844093c7228b",
+        "reviewer": "site-review-wytC85bpgUklmNcs1OGsbwhydSr-pqyUU_xnM_BU6m0",
+        "source_sha256": "3c44ebdc967b6518025bab2656d420ada1317c1f961dc957bd87d77e9472cc39",
+        "target_digest": "56d0803d761963fe8f9cfa4573c4f8720d36081640cb4b2cfebb6191b7208a27"
+      },
       "source": {
         "authors": [
           "Li Yin"
@@ -34,7 +58,7 @@
         "revision": "c320947821730dd7ccac5203691c844093c7228b",
         "sha256": "3c44ebdc967b6518025bab2656d420ada1317c1f961dc957bd87d77e9472cc39"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "56d0803d761963fe8f9cfa4573c4f8720d36081640cb4b2cfebb6191b7208a27"
     }
   }
